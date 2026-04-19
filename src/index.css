@@ -1,0 +1,388 @@
+@import 'tailwindcss';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Design tokens — rich, saturated palettes (mostly dark UI + light type).
+   Set `ui.theme` in siteControl.js: default | swan | golden | lilac
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+}
+
+/* --- default: midnight wine + magenta bloom (deep romantic) --- */
+[data-theme='default'],
+:root:not([data-theme]) {
+  color-scheme: dark;
+  --site-page-from: #c4339f;
+  --site-page-via: #761c62;
+  --site-page-to: #1e1151;
+  --site-fg: #fdf2f8;
+  --site-fg-muted: rgba(253, 242, 248, 0.88);
+  --site-fg-soft: rgba(253, 242, 248, 0.72);
+  --site-fg-subtle: rgba(253, 242, 248, 0.55);
+  --site-eyebrow: #fb7185;
+  --site-accent: #f472b6;
+  --site-accent-2: #c084fc;
+  --site-link: #fbcfe8;
+  --site-card-border: rgba(244, 114, 182, 0.4);
+  --site-card-shadow: rgba(236, 72, 153, 0.25);
+  --site-header-bg: #9c2f67;
+  --site-header-border: rgba(236, 72, 153, 0.35);
+  --site-footer-bg: rgba(116, 26, 56, 0.55);
+  --site-footer-border: rgba(192, 132, 252, 0.3);
+  --site-footer-text: rgba(253, 242, 248, 0.72);
+  --site-radial-1: rgba(236, 72, 153, 0.28);
+  --site-radial-2: rgba(168, 85, 247, 0.22);
+  --site-radial-3: rgba(244, 63, 94, 0.18);
+  --site-heart: rgba(251, 113, 133, 0.45);
+  --site-nav-active-bg: rgba(255, 255, 255, 0.14);
+  --site-nav-active-fg: #ffffff;
+  --site-nav-inactive: rgba(253, 242, 248, 0.62);
+  --site-nav-hover-bg: rgba(255, 255, 255, 0.08);
+  --site-nav-shadow: rgba(236, 72, 153, 0.35);
+  --site-card-surface: rgba(255, 255, 255, 0.08);
+  --site-card-surface-strong: rgba(255, 255, 255, 0.12);
+  --site-glass-surface: rgba(255, 255, 255, 0.07);
+  --site-glass-surface-strong: rgba(255, 255, 255, 0.11);
+  --site-code-bg: rgba(190, 24, 93, 0.35);
+  --site-poetry-border: rgba(244, 114, 182, 0.45);
+  --site-poetry-from: rgba(255, 255, 255, 0.06);
+  --site-poetry-to: rgba(190, 24, 93, 0.2);
+  --site-poetry-poet: #fce7f3;
+  --site-poetry-shadow: rgba(131, 24, 67, 0.45);
+  --site-city-tagline: #f0abfc;
+  --site-hero-scrim: rgba(12, 4, 18, 0.82);
+  --site-image-placeholder: #3b1530;
+  --site-btn-primary-from: #db2777;
+  --site-btn-primary-to: #a855f7;
+  --site-btn-primary-shadow: rgba(219, 39, 119, 0.45);
+  --site-btn-secondary-border: rgba(244, 114, 182, 0.55);
+  --site-btn-secondary-fg: #fff1f2;
+  --site-btn-tertiary-bg: rgba(255, 255, 255, 0.08);
+  --site-btn-tertiary-border: rgba(196, 181, 253, 0.45);
+  --site-btn-tertiary-fg: #ede9fe;
+  --site-btn-tertiary-hover: rgba(255, 255, 255, 0.14);
+  --site-closing-from: rgba(88, 28, 135, 0.45);
+  --site-closing-to: rgba(131, 24, 67, 0.4);
+  --site-closing-border: rgba(244, 114, 182, 0.4);
+  --site-letter-gradient-to: rgba(76, 29, 149, 0.35);
+  --site-her-violet-border: rgba(167, 139, 250, 0.4);
+  --site-music-hint-border: rgba(251, 191, 36, 0.45);
+  --site-music-hint-bg: rgba(30, 15, 8, 0.92);
+  --site-music-hint-fg: #fef3c7;
+  --site-music-hint-muted: rgba(254, 243, 199, 0.82);
+  --site-music-hint-code: rgba(120, 53, 15, 0.55);
+  --site-music-dock-border: rgba(244, 114, 182, 0.45);
+  --site-music-dock-shadow: rgba(0, 0, 0, 0.45);
+  --site-music-play-from: #ec4899;
+  --site-music-play-to: #9333ea;
+  --site-music-play-ring: #f472b6;
+  --site-gift-hover-border: rgba(244, 114, 182, 0.55);
+  --site-gift-dash: rgba(244, 114, 182, 0.35);
+  --site-gift-dash-bg: rgba(131, 24, 67, 0.25);
+  --site-bullet: #fb7185;
+}
+
+/* --- swan: deep navy + teal ice --- */
+[data-theme='swan'] {
+  color-scheme: dark;
+  --site-page-from: #020617;
+  --site-page-via: #0c4a6e;
+  --site-page-to: #042f2e;
+  --site-fg: #ecfeff;
+  --site-fg-muted: rgba(224, 242, 254, 0.88);
+  --site-fg-soft: rgba(186, 230, 253, 0.75);
+  --site-fg-subtle: rgba(125, 211, 252, 0.55);
+  --site-eyebrow: #22d3ee;
+  --site-accent: #38bdf8;
+  --site-accent-2: #2dd4bf;
+  --site-link: #7dd3fc;
+  --site-card-border: rgba(34, 211, 238, 0.35);
+  --site-card-shadow: rgba(8, 145, 178, 0.3);
+  --site-header-bg: rgba(2, 12, 27, 0.78);
+  --site-header-border: rgba(34, 211, 238, 0.25);
+  --site-footer-bg: rgba(2, 12, 27, 0.6);
+  --site-footer-border: rgba(45, 212, 191, 0.25);
+  --site-footer-text: rgba(224, 242, 254, 0.72);
+  --site-radial-1: rgba(34, 211, 238, 0.22);
+  --site-radial-2: rgba(45, 212, 191, 0.18);
+  --site-radial-3: rgba(14, 165, 233, 0.2);
+  --site-heart: rgba(34, 211, 238, 0.4);
+  --site-nav-active-bg: rgba(255, 255, 255, 0.12);
+  --site-nav-active-fg: #f0fdfa;
+  --site-nav-inactive: rgba(224, 242, 254, 0.65);
+  --site-nav-hover-bg: rgba(255, 255, 255, 0.06);
+  --site-nav-shadow: rgba(34, 211, 238, 0.25);
+  --site-card-surface: rgba(255, 255, 255, 0.07);
+  --site-card-surface-strong: rgba(255, 255, 255, 0.11);
+  --site-glass-surface: rgba(255, 255, 255, 0.06);
+  --site-glass-surface-strong: rgba(255, 255, 255, 0.1);
+  --site-code-bg: rgba(8, 145, 178, 0.35);
+  --site-poetry-border: rgba(45, 212, 191, 0.4);
+  --site-poetry-from: rgba(255, 255, 255, 0.05);
+  --site-poetry-to: rgba(13, 148, 136, 0.22);
+  --site-poetry-poet: #99f6e4;
+  --site-poetry-shadow: rgba(6, 78, 59, 0.45);
+  --site-city-tagline: #a5f3fc;
+  --site-hero-scrim: rgba(2, 12, 27, 0.85);
+  --site-image-placeholder: #134e4a;
+  --site-btn-primary-from: #06b6d4;
+  --site-btn-primary-to: #6366f1;
+  --site-btn-primary-shadow: rgba(6, 182, 212, 0.4);
+  --site-btn-secondary-border: rgba(103, 232, 249, 0.45);
+  --site-btn-secondary-fg: #ecfeff;
+  --site-btn-tertiary-bg: rgba(255, 255, 255, 0.07);
+  --site-btn-tertiary-border: rgba(94, 234, 212, 0.4);
+  --site-btn-tertiary-fg: #ccfbf1;
+  --site-btn-tertiary-hover: rgba(255, 255, 255, 0.12);
+  --site-closing-from: rgba(14, 116, 144, 0.45);
+  --site-closing-to: rgba(15, 118, 110, 0.4);
+  --site-closing-border: rgba(45, 212, 191, 0.35);
+  --site-letter-gradient-to: rgba(8, 145, 178, 0.3);
+  --site-her-violet-border: rgba(103, 232, 249, 0.35);
+  --site-music-hint-border: rgba(34, 211, 238, 0.45);
+  --site-music-hint-bg: rgba(2, 12, 27, 0.94);
+  --site-music-hint-fg: #cffafe;
+  --site-music-hint-muted: rgba(165, 243, 252, 0.85);
+  --site-music-hint-code: rgba(8, 47, 73, 0.65);
+  --site-music-dock-border: rgba(34, 211, 238, 0.4);
+  --site-music-dock-shadow: rgba(0, 0, 0, 0.5);
+  --site-music-play-from: #22d3ee;
+  --site-music-play-to: #818cf8;
+  --site-music-play-ring: #67e8f9;
+  --site-gift-hover-border: rgba(45, 212, 191, 0.5);
+  --site-gift-dash: rgba(94, 234, 212, 0.35);
+  --site-gift-dash-bg: rgba(15, 118, 110, 0.25);
+  --site-bullet: #22d3ee;
+}
+
+/* --- golden: ember night + molten gold --- */
+[data-theme='golden'] {
+  color-scheme: dark;
+  --site-page-from: #1a0a04;
+  --site-page-via: #431407;
+  --site-page-to: #292524;
+  --site-fg: #fff7ed;
+  --site-fg-muted: rgba(255, 237, 213, 0.88);
+  --site-fg-soft: rgba(254, 215, 170, 0.75);
+  --site-fg-subtle: rgba(251, 191, 36, 0.55);
+  --site-eyebrow: #fbbf24;
+  --site-accent: #fb923c;
+  --site-accent-2: #f472b6;
+  --site-link: #fcd34d;
+  --site-card-border: rgba(251, 146, 60, 0.45);
+  --site-card-shadow: rgba(234, 88, 12, 0.28);
+  --site-header-bg: rgba(41, 15, 6, 0.78);
+  --site-header-border: rgba(245, 158, 11, 0.35);
+  --site-footer-bg: rgba(28, 10, 4, 0.62);
+  --site-footer-border: rgba(217, 119, 6, 0.35);
+  --site-footer-text: rgba(255, 237, 213, 0.72);
+  --site-radial-1: rgba(251, 146, 60, 0.28);
+  --site-radial-2: rgba(244, 63, 94, 0.2);
+  --site-radial-3: rgba(245, 158, 11, 0.22);
+  --site-heart: rgba(251, 191, 36, 0.4);
+  --site-nav-active-bg: rgba(255, 255, 255, 0.12);
+  --site-nav-active-fg: #fffbeb;
+  --site-nav-inactive: rgba(254, 215, 170, 0.65);
+  --site-nav-hover-bg: rgba(255, 255, 255, 0.07);
+  --site-nav-shadow: rgba(251, 146, 60, 0.3);
+  --site-card-surface: rgba(255, 255, 255, 0.07);
+  --site-card-surface-strong: rgba(255, 255, 255, 0.11);
+  --site-glass-surface: rgba(255, 255, 255, 0.06);
+  --site-glass-surface-strong: rgba(255, 255, 255, 0.1);
+  --site-code-bg: rgba(154, 52, 18, 0.45);
+  --site-poetry-border: rgba(251, 191, 36, 0.4);
+  --site-poetry-from: rgba(255, 255, 255, 0.05);
+  --site-poetry-to: rgba(180, 83, 9, 0.28);
+  --site-poetry-poet: #fde68a;
+  --site-poetry-shadow: rgba(120, 53, 15, 0.45);
+  --site-city-tagline: #fdba74;
+  --site-hero-scrim: rgba(41, 15, 6, 0.85);
+  --site-image-placeholder: #7c2d12;
+  --site-btn-primary-from: #ea580c;
+  --site-btn-primary-to: #db2777;
+  --site-btn-primary-shadow: rgba(234, 88, 12, 0.45);
+  --site-btn-secondary-border: rgba(251, 191, 36, 0.5);
+  --site-btn-secondary-fg: #fffbeb;
+  --site-btn-tertiary-bg: rgba(255, 255, 255, 0.07);
+  --site-btn-tertiary-border: rgba(253, 186, 116, 0.45);
+  --site-btn-tertiary-fg: #ffedd5;
+  --site-btn-tertiary-hover: rgba(255, 255, 255, 0.12);
+  --site-closing-from: rgba(154, 52, 18, 0.45);
+  --site-closing-to: rgba(136, 19, 55, 0.38);
+  --site-closing-border: rgba(251, 146, 60, 0.4);
+  --site-letter-gradient-to: rgba(154, 52, 18, 0.32);
+  --site-her-violet-border: rgba(253, 186, 116, 0.4);
+  --site-music-hint-border: rgba(245, 158, 11, 0.45);
+  --site-music-hint-bg: rgba(30, 12, 4, 0.94);
+  --site-music-hint-fg: #fef3c7;
+  --site-music-hint-muted: rgba(254, 243, 199, 0.85);
+  --site-music-hint-code: rgba(120, 53, 15, 0.55);
+  --site-music-dock-border: rgba(251, 146, 60, 0.45);
+  --site-music-dock-shadow: rgba(0, 0, 0, 0.5);
+  --site-music-play-from: #f97316;
+  --site-music-play-to: #e11d48;
+  --site-music-play-ring: #fbbf24;
+  --site-gift-hover-border: rgba(251, 146, 60, 0.55);
+  --site-gift-dash: rgba(253, 186, 116, 0.35);
+  --site-gift-dash-bg: rgba(124, 45, 18, 0.28);
+  --site-bullet: #fb923c;
+}
+
+/* --- lilac: cosmic violet + neon orchid --- */
+[data-theme='lilac'] {
+  color-scheme: dark;
+  --site-page-from: #0f0518;
+  --site-page-via: #3b0764;
+  --site-page-to: #1e1b4b;
+  --site-fg: #faf5ff;
+  --site-fg-muted: rgba(237, 233, 254, 0.9);
+  --site-fg-soft: rgba(221, 214, 254, 0.78);
+  --site-fg-subtle: rgba(196, 181, 253, 0.6);
+  --site-eyebrow: #e879f9;
+  --site-accent: #d946ef;
+  --site-accent-2: #a78bfa;
+  --site-link: #f0abfc;
+  --site-card-border: rgba(192, 132, 252, 0.45);
+  --site-card-shadow: rgba(126, 34, 206, 0.35);
+  --site-header-bg: rgba(15, 5, 30, 0.78);
+  --site-header-border: rgba(168, 85, 247, 0.35);
+  --site-footer-bg: rgba(12, 4, 24, 0.6);
+  --site-footer-border: rgba(192, 132, 252, 0.3);
+  --site-footer-text: rgba(237, 233, 254, 0.72);
+  --site-radial-1: rgba(192, 132, 252, 0.28);
+  --site-radial-2: rgba(236, 72, 153, 0.22);
+  --site-radial-3: rgba(167, 139, 250, 0.2);
+  --site-heart: rgba(217, 70, 239, 0.45);
+  --site-nav-active-bg: rgba(255, 255, 255, 0.12);
+  --site-nav-active-fg: #faf5ff;
+  --site-nav-inactive: rgba(221, 214, 254, 0.65);
+  --site-nav-hover-bg: rgba(255, 255, 255, 0.07);
+  --site-nav-shadow: rgba(168, 85, 247, 0.3);
+  --site-card-surface: rgba(255, 255, 255, 0.07);
+  --site-card-surface-strong: rgba(255, 255, 255, 0.11);
+  --site-glass-surface: rgba(255, 255, 255, 0.06);
+  --site-glass-surface-strong: rgba(255, 255, 255, 0.1);
+  --site-code-bg: rgba(88, 28, 135, 0.45);
+  --site-poetry-border: rgba(192, 132, 252, 0.45);
+  --site-poetry-from: rgba(255, 255, 255, 0.05);
+  --site-poetry-to: rgba(91, 33, 182, 0.35);
+  --site-poetry-poet: #f5d0fe;
+  --site-poetry-shadow: rgba(59, 7, 100, 0.5);
+  --site-city-tagline: #e9d5ff;
+  --site-hero-scrim: rgba(15, 5, 30, 0.88);
+  --site-image-placeholder: #581c87;
+  --site-btn-primary-from: #c026d3;
+  --site-btn-primary-to: #7c3aed;
+  --site-btn-primary-shadow: rgba(192, 38, 211, 0.45);
+  --site-btn-secondary-border: rgba(216, 180, 254, 0.5);
+  --site-btn-secondary-fg: #faf5ff;
+  --site-btn-tertiary-bg: rgba(255, 255, 255, 0.07);
+  --site-btn-tertiary-border: rgba(233, 213, 255, 0.45);
+  --site-btn-tertiary-fg: #ede9fe;
+  --site-btn-tertiary-hover: rgba(255, 255, 255, 0.12);
+  --site-closing-from: rgba(91, 33, 182, 0.45);
+  --site-closing-to: rgba(131, 24, 67, 0.38);
+  --site-closing-border: rgba(192, 132, 252, 0.4);
+  --site-letter-gradient-to: rgba(76, 29, 149, 0.35);
+  --site-her-violet-border: rgba(196, 181, 254, 0.4);
+  --site-music-hint-border: rgba(216, 180, 254, 0.45);
+  --site-music-hint-bg: rgba(20, 8, 40, 0.94);
+  --site-music-hint-fg: #f3e8ff;
+  --site-music-hint-muted: rgba(221, 214, 254, 0.85);
+  --site-music-hint-code: rgba(59, 7, 100, 0.55);
+  --site-music-dock-border: rgba(192, 132, 252, 0.45);
+  --site-music-dock-shadow: rgba(0, 0, 0, 0.5);
+  --site-music-play-from: #d946ef;
+  --site-music-play-to: #6366f1;
+  --site-music-play-ring: #e879f9;
+  --site-gift-hover-border: rgba(192, 132, 252, 0.55);
+  --site-gift-dash: rgba(216, 180, 254, 0.35);
+  --site-gift-dash-bg: rgba(76, 29, 149, 0.28);
+  --site-bullet: #e879f9;
+}
+
+@theme {
+  --font-family-display: var(--font-display);
+  --font-family-body: var(--font-body);
+  --font-family-urdu: var(--font-urdu);
+  --color-site-fg: var(--site-fg);
+  --color-site-fg-muted: var(--site-fg-muted);
+  --color-site-fg-soft: var(--site-fg-soft);
+  --color-site-fg-subtle: var(--site-fg-subtle);
+  --color-site-eyebrow: var(--site-eyebrow);
+  --color-site-accent: var(--site-accent);
+  --color-site-link: var(--site-link);
+  --color-site-poetry-poet: var(--site-poetry-poet);
+  --color-site-city-tagline: var(--site-city-tagline);
+  --color-site-bullet: var(--site-bullet);
+  --color-site-btn-tertiary-fg: var(--site-btn-tertiary-fg);
+}
+
+@layer components {
+  .site-shell {
+    background: linear-gradient(
+      to bottom right,
+      var(--site-page-from),
+      var(--site-page-via),
+      var(--site-page-to)
+    );
+  }
+
+  .site-aurora {
+    background-image:
+      radial-gradient(circle at 15% 20%, var(--site-radial-1), transparent 42%),
+      radial-gradient(circle at 85% 15%, var(--site-radial-2), transparent 38%),
+      radial-gradient(circle at 50% 95%, var(--site-radial-3), transparent 52%);
+  }
+
+  .site-btn-primary {
+    background: linear-gradient(
+      to right,
+      var(--site-btn-primary-from),
+      var(--site-btn-primary-to)
+    );
+    box-shadow:
+      0 10px 15px -3px var(--site-btn-primary-shadow),
+      0 4px 6px -4px var(--site-btn-primary-shadow);
+  }
+
+  .site-card-letter {
+    border: 1px solid var(--site-card-border);
+    background: var(--site-glass-surface);
+    box-shadow: 0 20px 25px -5px var(--site-card-shadow);
+    backdrop-filter: blur(14px);
+  }
+
+  .site-card-moment {
+    border: 1px solid var(--site-card-border);
+    background: var(--site-glass-surface-strong);
+    box-shadow: 0 4px 6px -1px var(--site-card-shadow);
+    backdrop-filter: blur(10px);
+  }
+
+  .site-closing-card {
+    border: 1px solid var(--site-closing-border);
+    background: linear-gradient(
+      to bottom right,
+      var(--site-closing-from),
+      var(--site-closing-to)
+    );
+    backdrop-filter: blur(8px);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--site-fg);
+    background-color: var(--site-page-from);
+  }
+}
