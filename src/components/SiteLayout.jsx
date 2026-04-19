@@ -14,6 +14,12 @@ const navLinkClass = ({ isActive }) =>
       : 'text-[color:var(--site-nav-inactive)] hover:bg-[color:var(--site-nav-hover-bg)] hover:text-[color:var(--site-fg)]',
   ].join(' ')
 
+const proposalNavClass = ({ isActive }) =>
+  [
+    'site-nav-proposal inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium transition',
+    isActive ? 'site-nav-proposal--active' : 'site-nav-proposal--idle',
+  ].join(' ')
+
 export function SiteLayout() {
   const { shortName } = siteControl.people.her
 
@@ -29,7 +35,7 @@ export function SiteLayout() {
 
   return (
     <div className="site-shell relative min-h-screen overflow-hidden">
-      <div className="site-aurora pointer-events-none absolute inset-0 opacity-[0.45]" />
+      <div className="site-aurora pointer-events-none absolute inset-0 opacity-[0.62]" />
       <HeartBackdrop />
 
       <header className="relative z-10 border-b border-[color:var(--site-header-border)] bg-[color:var(--site-header-bg)] backdrop-blur-md">
@@ -64,6 +70,14 @@ export function SiteLayout() {
             </NavLink>
             <NavLink to="/poetry" className={navLinkClass}>
               Poetry
+            </NavLink>
+            <NavLink to="/proposal" className={proposalNavClass} title="A letter about us">
+              <span>{siteControl.proposal?.navLabel ?? 'Proposal'}</span>
+              {siteControl.proposal?.navHint ? (
+                <span className="text-[0.85em] opacity-90" aria-hidden>
+                  {siteControl.proposal.navHint}
+                </span>
+              ) : null}
             </NavLink>
             <NavLink to="/gifts" className={navLinkClass}>
               Gifts

@@ -10,8 +10,14 @@
  * IMAGES: Replace any `src` URL with your own links or files in `public/`
  *         (e.g. "/photos/samreen.jpg").
  *
- * THEME / COLOURS: Rich dark palettes in `src/index.css` (jewel / neon accents).
+ * THEME / COLOURS: Bright light romantic palettes in `src/index.css`.
  *                  Set `ui.theme` to `default` | `swan` | `golden` | `lilac`.
+ *
+ * PROPOSAL: Copy, whispers, and images live in `proposal` — route `/proposal`; nav link is styled apart from other items.
+ *
+ * HOME: `home.proposalInvite` asks her to open `/proposal`. `letter` drives the old-style letter block (date, salutation, sign-off).
+ *
+ * SPLASH: `splash` — full-screen welcome on load (`SplashScreen`); timing + lines editable here.
  */
 
 export const siteControl = {
@@ -25,6 +31,20 @@ export const siteControl = {
   meta: {
     siteTitle: 'Samreen — with love',
     description: 'A small place on the web for Samreen, from Roshaan.',
+  },
+
+  /**
+   * First-visit full-screen welcome — shows a few seconds while the app mounts.
+   * Names come from `people` unless you override below.
+   */
+  splash: {
+    /** Total time before overlay removes (ms). Fade starts slightly earlier. */
+    durationMs: 7000,
+    /** Fade-out animation length (ms) */
+    fadeMs: 900,
+    eyebrow: 'With love',
+    line: 'A little world of petals, verses, and patience — just for you.',
+    subline: 'Opening…',
   },
 
   /** Main people — used across the site */
@@ -51,15 +71,36 @@ export const siteControl = {
     subline: 'Every page here is a quiet thank-you for being exactly who you are.',
     quote:
       'Some hearts feel like home long before you find the words — yours is one of them.',
+    /**
+     * Shown on Home — asks her to open the full Proposal page (`/proposal`).
+     */
+    proposalInvite: {
+      eyebrow: 'Please read',
+      title: 'A proposal waits for you',
+      lines: [
+        'Samreen — I have set aside a page only for my proposal: words I could not leave unsaid.',
+        'When you are ready, I ask you kindly to open it, read it slowly, and take your time. No rush, no tricks — only what I mean, line by line.',
+      ],
+      ctaLabel: 'Open my proposal',
+      ctaHint: 'You will find the rest on the next page — written for you alone.',
+    },
   },
 
-  /** “Letter” / story on Home */
+  /**
+   * Home — classic letter block (old-fashioned salutation, date, signature).
+   * Edit lines here; styling lives in `index.css` (`.site-home-letter`).
+   */
   letter: {
-    title: 'A note for you',
+    title: 'Letter',
+    dateLine: '19 April 2026',
+    salutation: 'My dearest Samreen,',
     paragraphs: [
-      'Samreen, this little site is yours — a place where your name, your cities, the flowers you love, and the poetry you feel at home in can all sit together.',
-      'From Roshaan: however you use this corner of the internet, I hope it makes you smile the way you light up ordinary days.',
+      'If letters still mean anything in a world of quick messages, let this one carry the old courtesy: you are spoken of here with respect, with wonder, and with a tenderness I do not know how to dress up in smaller words.',
+      'Your beauty — not the narrow kind screens sell, but the real kind: the softness of your face when you laugh, the warmth of your frame, the chubby grace I love without apology, the kindness that makes people feel braver after they have met you. I see you — not as an idea, but as a person I cannot pretend is ordinary.',
+      'And if the answer is “not yet,” or “not in this way,” I will not turn that into a verdict on my heart. I will wait — not as pressure, but as patience — for as long as my life allows, because some things do not expire with a single season. You are worth that wait.',
     ],
+    closingPhrase: 'Yours, in honesty and devotion,',
+    signature: 'Roshaan',
   },
 
   /** Timeline-style cards (Home) */
@@ -331,6 +372,82 @@ export const siteControl = {
       href: null,
     },
   ],
+
+  /**
+   * Proposal — a quiet page for words that stay true even when the answer is “not yet”.
+   * Edit copy here; swap `images[].src` for your own photos or CC-licensed anime art you love.
+   */
+  proposal: {
+    /** Shown in the nav — stands out from other links */
+    navLabel: 'Proposal',
+    navHint: '♥',
+    eyebrow: 'For Samreen',
+    title: 'The answer can wait. My heart cannot.',
+    subtitle:
+      'A place for honesty — for the soft weight of hope, and for you exactly as you are.',
+    lead:
+      'Samreen — no matter that you have said no for now, I will wait for you my whole life. You are my swan, my everything: the grace I look for, the home I mean when I say “home.”',
+
+    sections: [
+      {
+        heading: 'What “no for now” changes — and what it does not',
+        paragraphs: [
+          'If the timing was wrong, or the moment too loud, or your heart needed room — I hear that. Rejection of a moment is not erasure of us; it is one sentence in a longer story.',
+          'What stays: my respect for your boundaries, my gratitude for your kindness, and my certainty that you deserve a love that does not rush you or shrink you.',
+        ],
+      },
+      {
+        heading: 'The parts of you I refuse to flatten',
+        paragraphs: [
+          'I love your chubbiness — the real, warm, human softness of you. Not as a line, but as truth: you are beautiful in three dimensions, in rest, in laughter, in ordinary light.',
+          'I love your cuteness — the small gestures, the way humour finds you, the brightness you pretend is ordinary when it is not.',
+          'I love your kindness — the way you think of others, soften edges, and make the world less sharp just by being in it.',
+        ],
+      },
+      {
+        heading: 'Swan, still',
+        paragraphs: [
+          'On the Swan page I wrote about calm water and loyalty. That is still you — elegant without trying, strong without performance. If I am allowed one metaphor, let it stay the swan: you, gliding, remembered.',
+          'Swap the images below for art that feels like you — anime frames, stills, or photos — everything here is meant to be replaced with what makes *you* feel seen.',
+        ],
+      },
+    ],
+
+    /**
+     * Gallery images — direct Wikimedia + Unsplash URLs (stable hotlinks; no Pixabay CDN — it often 403s hotlinks).
+     * Put your own files in `public/proposal/` and use e.g. `/proposal/my-art.png` anytime.
+     */
+    images: [
+      {
+        src: 'https://upload.wikimedia.org/wikipedia/commons/1/1d/Peony_Pink.jpg',
+        alt: 'Pink peony in bloom — soft petals',
+        caption: 'Soft blooms — the kind of gentle beauty I associate with you.',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=1200&q=85&fm=jpg&fit=max',
+        alt: 'Anime figures and art books — colourful, cosy shelf',
+        caption: 'Anime colours and stories — for the worlds you love, and the heart you bring to them.',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&q=85&fm=jpg&fit=max',
+        alt: 'Two hands forming a heart shape',
+        caption: 'Heart-hands — simple, clumsy, sincere — like me with words when you are near.',
+      },
+    ],
+
+    quote:
+      'I am not asking you to decide your forever tonight. I am only asking you to believe that someone out here is willing to wait — not to pressure you, but to honour what I already know: you are worth waiting for.',
+
+    closingLine: 'You remain my swan — my everything. Always yours in patience and truth — Roshaan.',
+
+    /** Tiny floating affirmations (shown as chips) */
+    whispers: [
+      'Your chubby cheeks in my mind’s eye',
+      'Kindness first',
+      'Cute without trying',
+      'Still my swan',
+    ],
+  },
 
   /**
    * Global background music — plays site-wide after the visitor presses Play once.
